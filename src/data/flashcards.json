@@ -1,0 +1,62 @@
+[
+    {
+        "id": 1,
+        "question": "What is Python?",
+        "answer": "Python is a high-level, interpreted, general-purpose programming language. Created by Guido van Rossum and first released in 1991, Python's design philosophy emphasizes code readability."
+    },
+    {
+        "id": 2,
+        "question": "What is the key difference between a list and a tuple?",
+        "answer": "Lists are mutable (can be changed) while tuples are immutable (cannot be changed once created). Lists use square brackets [], tuples use parentheses ()."
+    },
+    {
+        "id": 3,
+        "question": "What is a Set in Python?",
+        "answer": "A set is an unordered collection of unique elements. Sets are mutable but do not allow duplicate values. They are defined using curly braces {} or set()."
+    },
+    {
+        "id": 4,
+        "question": "What is a Dictionary?",
+        "answer": "A dictionary is a collection of key-value pairs. Keys must be immutable and unique. Dictionaries are defined using curly braces {} with key:value pairs."
+    },
+    {
+        "id": 5,
+        "question": "What does the 'def' keyword do?",
+        "answer": "The 'def' keyword is used to define a function in Python. It is followed by the function name and parentheses containing any parameters."
+    },
+    {
+        "id": 6,
+        "question": "What is a lambda function?",
+        "answer": "A lambda function is a small anonymous function defined with the 'lambda' keyword. It can take any number of arguments, but can only have one expression."
+    },
+    {
+        "id": 7,
+        "question": "What is __init__ in Python classes?",
+        "answer": "__init__ is a special method (constructor) in Python classes. It is automatically called when a new instance of the class is created to initialize the object's attributes."
+    },
+    {
+        "id": 8,
+        "question": "What is the purpose of 'self'?",
+        "answer": "'self' represents the instance of the class. By using the 'self' keyword, we can access the attributes and methods of the class in Python."
+    },
+    {
+        "id": 9,
+        "question": "How do you handle exceptions in Python?",
+        "answer": "Exceptions are handled using try...except blocks. Code that might raise an error is placed in the 'try' block, and code to handle the error is in the 'except' block."
+    },
+    {
+        "id": 10,
+        "question": "What is the difference between 'is' and '=='?",
+        "answer": "'==' checks for value equality (do two objects have the same value?), while 'is' checks for reference equality (do two variables point to the same object in memory?)."
+    },
+    {
+        "id": 11,
+        "question": "What are Python modules?",
+        "answer": "A module is a file containing Python definitions and statements. Modules allow you to organize your code into separate files."
+    },
+    {
+        "id": 12,
+        "question": "What is list comprehension?",
+        "answer": "List comprehension is a concise way to create lists based on existing lists. Syntax: [expression for item in iterable if condition]."
+    }
+]
