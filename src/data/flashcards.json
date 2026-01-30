@@ -58,5 +58,20 @@
         "id": 12,
         "question": "What is list comprehension?",
         "answer": "List comprehension is a concise way to create lists based on existing lists. Syntax: [expression for item in iterable if condition]."
+    },
+    {
+        "id": 13,
+        "question": "What is the output of 'print(type([]))' in Python ?",
+        "answer": "The type() function returns the class type of an object. An empty list returns <class 'list'>."
+    },
+    {
+        "id": 14,
+        "question": "Which keyword defines a function in Python ?",
+        "answer": "The def keyword is used to define a function in Python"
+    },
+    {
+        "id": 15,
+        "question": "What is the output of 'print(3*'a') in Python ?",
+        "answer": "Multiplying a string by an integer repeats the string that many times. So, 'aaa'"
     }
 ]
