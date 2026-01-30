@@ -6,10 +6,22 @@ const Header = () => {
                     <h2>30 Days Of Python</h2>
                 </div>
                 <nav className="nav-links">
-                    <a href="#home">Home</a>
-                    <a href="#challenges">Challenges</a>
-                    <a href="#flashcards" className="active">Flashcards</a>
-                    <a href="#about">About</a>
+                    <a href="#home">
+                        <i className="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="#challenges">
+                        <i className="fa-solid fa-bolt"></i>
+                        <span>Challenges</span>
+                    </a>
+                    <a href="#flashcards" className="active">
+                        <i className="fa-solid fa-book-open"></i>
+                        <span>Flashcards</span>
+                    </a>
+                    <a href="#about">
+                        <i className="fa-solid fa-circle-info"></i>
+                        <span>About</span>
+                    </a>
                 </nav>
             </div>
         </header>

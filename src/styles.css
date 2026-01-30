@@ -69,10 +69,21 @@ body {
     font-size: 0.95rem;
     transition: color 0.3s ease;
     position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-links a i {
+    transition: transform 0.3s ease;
 }
 
 .nav-links a:hover {
     color: var(--python-blue);
+}
+
+.nav-links a:hover i {
+    transform: translateY(-2px);
 }
 
 .nav-links a.active {
