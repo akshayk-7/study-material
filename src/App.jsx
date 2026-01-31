@@ -1,61 +1,26 @@
-import { useState, useEffect } from 'react';
-import Header from './components/Header';
-import FlashcardSection from './components/FlashcardSection';
-import flashcards from './data/flashcards.json';
-import './styles.css';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+// import Header from './components/Header';
+import Home from './pages/Home';
+import FlashcardsIndex from './pages/FlashcardsIndex';
+import FlashcardPlayer from './pages/FlashcardPlayer';
+import Navbar from './components/Navbar';
+import './index.css';
 
 function App() {
-    const [currentIndex, setCurrentIndex] = useState(0);
-    const [isFlipped, setIsFlipped] = useState(false);
-
-    const handleNext = () => {
-        if (currentIndex < flashcards.length - 1) {
-            setCurrentIndex(currentIndex + 1);
-            setIsFlipped(false); // Reset flip state on navigation
-        }
-    };
-
-    const handlePrev = () => {
-        if (currentIndex > 0) {
-            setCurrentIndex(currentIndex - 1);
-            setIsFlipped(false); // Reset flip state on navigation
-        }
-    };
-
-    const handleFlip = () => {
-        setIsFlipped(!isFlipped);
-    };
-
-    // Keyboard controls
-    useEffect(() => {
-        const handleKeyDown = (event) => {
-            if (event.code === 'Space') {
-                event.preventDefault(); // Prevent page scroll
-                handleFlip();
-            } else if (event.code === 'ArrowRight') {
-                event.preventDefault();
-                handleNext();
-            } else if (event.code === 'ArrowLeft') {
-                event.preventDefault();
-                handlePrev();
-            }
-        };
-
-        window.addEventListener('keydown', handleKeyDown);
-        return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [currentIndex, isFlipped]); // Dependencies to ensure latest state
-
     return (
-        <div className="app">
-            <Header />
-            <FlashcardSection
-                flashcards={flashcards}
-                currentIndex={currentIndex}
-                onNext={handleNext}
-                onPrev={handlePrev}
-                onFlip={handleFlip}
-                isFlipped={isFlipped}
-            />
+       <div className="min-h-screen bg-[#f8f9fc]">
+            <Navbar />
+        
+        <Router>
+            <div className="app">
+                {/* <Header /> */}
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/flashcards" element={<FlashcardsIndex />} />
+                    <Route path="/flashcards/:topic" element={<FlashcardPlayer />} />
+                </Routes>
+            </div>
+        </Router>
         </div>
     );
 }
