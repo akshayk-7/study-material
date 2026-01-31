@@ -23,12 +23,12 @@ const Home = () => {
                             to="/flashcards"
                             className="px-8 py-4 bg-[#3B82F6] text-white font-semibold rounded-full shadow-[0_0_20px_rgba(59,130,246,0.3)] hover:shadow-[0_0_30px_rgba(59,130,246,0.5)] transition-all transform hover:-translate-y-0.5 flex items-center gap-2"
                         >
-                            Get started for free
+                            Get started
                             <ArrowRight size={18} />
                         </Link>
-                        <button className="px-8 py-4 bg-white/5 border border-white/10 text-white font-semibold rounded-full hover:bg-white/10 transition-all backdrop-blur-sm">
+                        {/* <button className="px-8 py-4 bg-white/5 border border-white/10 text-white font-semibold rounded-full hover:bg-white/10 transition-all backdrop-blur-sm">
                             View live demo
-                        </button>
+                        </button> */}
                     </div>
                 </div>
 

@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 
 const PHRASES = [
-    'AI-guided growth',
-    'getting real answers',
-    'scaling faster',
-    'smarter decisions'
+    'FullStack Students',
+    'Data Science Students',
+    ' DevOps Students',
+    ' Python Students',
+    'Data Analatics Students'
 ];
 
 const AnimatedHeadline = () => {
@@ -28,7 +29,7 @@ const AnimatedHeadline = () => {
 
     return (
         <h1 className="text-[56px] md:text-[72px] font-extrabold text-white leading-[1.05] tracking-tight z-10 relative">
-            <span className="block mb-4 opacity-90">The AI analytics platform for</span>
+            <span className="block mb-4 opacity-90">The Interactive Learning Platform For </span>
             <div className="relative h-[1.25em] overflow-hidden">
                 {PHRASES.map((phrase, i) => (
                     <span
