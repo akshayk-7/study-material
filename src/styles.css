@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap');
 
 :root {
     --python-blue: #306998;
@@ -11,14 +11,24 @@
     --header-height: 80px;
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
     --shadow-lg: 0 15px 45px rgba(0, 0, 0, 0.15);
+
+    /* Modern SaaS Palette */
+    --hero-bg-deep: #0B1220;
+    --hero-bg-indigo: #1A1F3C;
+    --accent-blue: #3B82F6;
+    --accent-blue-glow: rgba(59, 130, 246, 0.5);
+    --card-bg: #F9FAFB;
+    --text-gray-muted: #9CA3AF;
+    --text-slate-light: #E2E8F0;
 }
 
 
 body {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Inter', 'Montserrat', sans-serif;
     background-color: var(--white);
     color: var(--text-dark);
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
 }
 
 /* Scroll Lock for Player Page - REMOVED */
@@ -343,14 +353,37 @@ body {
 }
 
 /* ========== HOME & INDEX PAGES ========== */
-.home-page,
+.home-page {
+    min-height: 100vh;
+}
+
+.hero-section {
+    position: relative;
+    background: linear-gradient(135deg, var(--hero-bg-deep) 0%, var(--hero-bg-indigo) 100%);
+    overflow: hidden;
+    color: white;
+}
+
+.hero-bloom {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--accent-blue-glow) 0%, transparent 70%);
+    filter: blur(80px);
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 1;
+}
+
 .index-page {
     padding: 80px 40px;
     max-width: 1200px;
     margin: 0 auto;
 }
 
-.hero h1,
 .index-header h1 {
     font-size: 3.5rem;
     margin-bottom: 20px;
@@ -363,9 +396,9 @@ body {
 .card-grid,
 .topic-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 30px;
-    margin-top: 50px;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 32px;
+    margin-top: 60px;
 }
 
 .feature-card,

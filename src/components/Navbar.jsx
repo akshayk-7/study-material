@@ -59,7 +59,12 @@ const MENU_ITEMS = [
     },
 ];
 
+import { useLocation } from 'react-router-dom';
+
 const Navbar = () => {
+    const location = useLocation();
+    const isHomePage = location.pathname === '/';
+
     const [isScrolled, setIsScrolled] = useState(false);
     const [activeMenu, setActiveMenu] = useState(null);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -68,7 +73,7 @@ const Navbar = () => {
 
     useEffect(() => {
         const handleScroll = () => {
-            setIsScrolled(window.scrollY > 48);
+            setIsScrolled(window.scrollY > 20);
         };
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
@@ -98,27 +103,33 @@ const Navbar = () => {
         setMobileExpandedItem(mobileExpandedItem === title ? null : title);
     };
 
+    const isWhiteText = isHomePage && !isScrolled;
+
     return (
-        <nav className="fixed top-0 left-0 w-full z-50 flex justify-center pt-4 px-4 pointer-events-none">
+        <nav className="fixed top-0 left-0 w-full z-50 flex justify-center pt-6 px-6 pointer-events-none">
             <div
                 className={`
-          relative w-full max-w-[1440px] h-[68px] flex items-center px-8 rounded-full transition-all duration-300 pointer-events-auto
+          relative w-full max-w-[1240px] h-[72px] flex items-center px-10 rounded-full transition-all duration-300 pointer-events-auto
           ${isScrolled
-                        ? 'bg-white/90 backdrop-blur-md shadow-lg border border-slate-200'
-                        : 'bg-white border-transparent'
+                        ? 'bg-white/80 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.1)] border border-white/20'
+                        : isHomePage
+                            ? 'bg-white/5 backdrop-blur-sm border border-white/10'
+                            : 'bg-white border-slate-200 shadow-sm'
                     }
         `}
             >
                 {/* Left: Logo */}
-                <div className="flex items-center gap-2 cursor-pointer group shrink-0">
-                    <div className="w-9 h-9 bg-[#2361eb] rounded-full flex items-center justify-center transition-transform group-hover:scale-105 duration-300 shadow-sm shadow-blue-200">
-                        <div className="text-white font-bold text-lg italic">A</div>
+                <div className="flex items-center gap-3 cursor-pointer group shrink-0">
+                    <div className="w-10 h-10 bg-[#3B82F6] rounded-xl flex items-center justify-center transition-all group-hover:scale-105 duration-300 shadow-[0_0_15px_rgba(59,130,246,0.3)]">
+                        <div className="text-white font-extrabold text-xl italic mt-0.5">A</div>
                     </div>
-                    <span className="text-[22px] font-bold tracking-tight text-[#1a1f36]">Amplitude</span>
+                    <span className={`text-[22px] font-bold tracking-tight transition-colors ${isWhiteText ? 'text-white' : 'text-slate-900'}`}>
+                        Amplitude
+                    </span>
                 </div>
 
-                {/* Center: Navigation - Balanced */}
-                <div className="hidden lg:flex items-center gap-8 ml-10 h-full">
+                {/* Center: Navigation */}
+                <div className="hidden lg:flex items-center gap-10 ml-12 h-full">
                     {MENU_ITEMS.map((item) => (
                         <div
                             key={item.title}
@@ -128,8 +139,10 @@ const Navbar = () => {
                         >
                             <button
                                 className={`
-                                  flex items-center gap-1.5 text-[15px] font-semibold transition-all outline-none py-5
-                                  ${activeMenu === item.title ? 'text-blue-600' : 'text-slate-800 hover:text-blue-600'}
+                                  flex items-center gap-1.5 text-[15px] font-medium transition-all outline-none py-5
+                                  ${isWhiteText
+                                        ? activeMenu === item.title ? 'text-white' : 'text-slate-300 hover:text-white'
+                                        : activeMenu === item.title ? 'text-blue-600' : 'text-slate-600 hover:text-slate-900'}
                                 `}
                                 onClick={() => handleToggle(item)}
                                 aria-haspopup={item.hasMegaMenu}
@@ -139,41 +152,39 @@ const Navbar = () => {
                                 {item.hasMegaMenu && <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${activeMenu === item.title ? 'rotate-180' : ''}`} />}
                             </button>
 
-                            {/* Mega Menu Panel - Permanently Mounted for stability */}
+                            {/* Mega Menu Panel */}
                             {item.hasMegaMenu && (
                                 <div
                                     className={`
-                                        absolute top-full -left-4 w-[940px] max-w-[95vw] will-change-[transform,opacity] transition-all duration-200 ease-out bridge-container
+                                        absolute top-full -left-10 w-[940px] max-w-[95vw] will-change-[transform,opacity] transition-all duration-200 ease-out bridge-container
                                         ${activeMenu === item.title
                                             ? 'opacity-100 translate-y-0 pointer-events-auto visible'
                                             : 'opacity-0 translate-y-1 invisible pointer-events-none'
                                         }
                                     `}
                                 >
-                                    {/* Invisible Bridge to prevent hover gaps */}
                                     <div className="h-4 w-full cursor-default" />
-
-                                    <div className="bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.12)] border border-slate-100 overflow-hidden">
-                                        <div className="grid grid-cols-4 gap-10 py-8 px-10">
+                                    <div className="bg-white rounded-2xl shadow-[0_30px_60px_rgba(0,0,0,0.15)] border border-slate-100 overflow-hidden">
+                                        <div className="grid grid-cols-4 gap-10 py-10 px-12">
                                             {item.columns.map((column) => (
-                                                <div key={column.header} className="space-y-5">
-                                                    <h5 className="text-[10px] font-bold text-slate-400 tracking-[0.14em] uppercase px-0.5">
+                                                <div key={column.header} className="space-y-6">
+                                                    <h5 className="text-[11px] font-bold text-slate-400 tracking-[0.14em] uppercase px-0.5">
                                                         {column.header}
                                                     </h5>
-                                                    <div className="space-y-4">
+                                                    <div className="space-y-5">
                                                         {column.items.map((subItem) => (
                                                             <div
                                                                 key={subItem.title}
-                                                                className="group/item flex gap-3.5 p-1.5 -mx-1.5 rounded-xl hover:bg-slate-50/80 transition-colors cursor-pointer"
+                                                                className="group/item flex gap-4 p-2 -mx-2 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
                                                             >
-                                                                <div className={`w-7 h-7 rounded-[7px] shrink-0 flex items-center justify-center opacity-80 ${subItem.color} transition-all group-hover/item:opacity-100 group-hover/item:scale-105`}>
-                                                                    <subItem.icon size={14} strokeWidth={2.5} />
+                                                                <div className={`w-9 h-9 rounded-lg shrink-0 flex items-center justify-center opacity-90 ${subItem.color} transition-all group-hover/item:scale-105`}>
+                                                                    <subItem.icon size={16} strokeWidth={2.5} />
                                                                 </div>
                                                                 <div className="space-y-0.5">
-                                                                    <h6 className="text-[13.5px] font-semibold text-slate-800 group-hover/item:text-blue-600 transition-colors leading-tight">
+                                                                    <h6 className="text-[14px] font-semibold text-slate-800 group-hover/item:text-blue-600 transition-colors leading-snug">
                                                                         {subItem.title}
                                                                     </h6>
-                                                                    <p className="text-[11.5px] text-slate-400 group-hover/item:text-slate-500 transition-colors leading-relaxed">
+                                                                    <p className="text-[12px] text-slate-400 group-hover/item:text-slate-500 transition-colors leading-relaxed line-clamp-2">
                                                                         {subItem.desc}
                                                                     </p>
                                                                 </div>
@@ -190,25 +201,31 @@ const Navbar = () => {
                     ))}
                 </div>
 
-                {/* Spacer to push actions to the right */}
+                {/* Spacer */}
                 <div className="flex-1" />
 
                 {/* Right: Actions */}
-                <div className="hidden lg:flex items-center gap-4">
-                    <button className="text-[15px] font-bold text-slate-800 hover:text-blue-600 transition-colors px-3 py-2">
+                <div className="hidden lg:flex items-center gap-6">
+                    <button className={`text-[15px] font-semibold transition-colors px-3 py-2 ${isWhiteText ? 'text-white hover:text-blue-400' : 'text-slate-700 hover:text-blue-600'}`}>
                         Login
                     </button>
-                    <button className="px-5 py-2.5 text-[14px] xl:text-[15px] font-bold text-blue-600 border border-blue-200 rounded-full hover:bg-blue-50 transition-all active:scale-95 whitespace-nowrap">
+                    <button className={`
+                        px-6 py-2.5 text-[15px] font-semibold rounded-full transition-all active:scale-95 whitespace-nowrap
+                        ${isWhiteText
+                            ? 'bg-white/10 text-white border border-white/20 hover:bg-white/20'
+                            : 'text-[#3B82F6] border border-blue-100 hover:bg-blue-50'
+                        }
+                    `}>
                         Contact sales
                     </button>
-                    <button className="px-5 py-2.5 text-[14px] xl:text-[15px] font-bold bg-[#2361eb] text-white rounded-full hover:bg-blue-700 transition-all active:scale-95 shadow-lg shadow-blue-200 whitespace-nowrap">
+                    <button className="px-6 py-2.5 text-[15px] font-bold bg-[#3B82F6] text-white rounded-full hover:bg-blue-600 transition-all active:scale-95 shadow-[0_4px_15px_rgba(59,130,246,0.3)] whitespace-nowrap">
                         Get started
                     </button>
                 </div>
 
                 {/* Mobile Toggle */}
                 <button
-                    className="lg:hidden p-2 text-slate-900 focus:outline-none"
+                    className={`lg:hidden p-2 focus:outline-none ${isWhiteText ? 'text-white' : 'text-slate-900'}`}
                     onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 >
                     {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -276,7 +293,7 @@ const Navbar = () => {
                     </div>
                 </div>
             </div>
-        </nav>
+        </nav >
     );
 };
 

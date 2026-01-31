@@ -8,12 +8,9 @@ import './index.css';
 
 function App() {
     return (
-       <div className="min-h-screen bg-[#f8f9fc]">
-            <Navbar />
-        
         <Router>
-            <div className="app">
-                {/* <Header /> */}
+            <div className="min-h-screen bg-[#f8f9fc] app">
+                <Navbar />
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/flashcards" element={<FlashcardsIndex />} />
@@ -21,7 +18,6 @@ function App() {
                 </Routes>
             </div>
         </Router>
-        </div>
     );
 }
 
